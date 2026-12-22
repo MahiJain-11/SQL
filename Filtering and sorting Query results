@@ -1,0 +1,34 @@
+id	title	director	year	length_minutes
+1	Ratatouille	Brad Bird	2007	115
+2	Cars	John Lasseter	2006	117
+3	Monsters, Inc.	Pete Docter	2001	92
+4	The Incredibles	Brad Bird	2004	116
+5	Monsters University	Dan Scanlon	2013	110
+6	Toy Story	John Lasseter	1995	81
+7	Toy Story 2	John Lasseter	1999	93
+8	Toy Story 3	Lee Unkrich	2010	103
+9	Finding Nemo	Andrew Stanton	2003	107
+10	WALL-E	Andrew Stanton	2008	104
+11	Cars 2	John Lasseter	2011	120
+12	Brave	Brenda Chapman	2012	102
+13	A Bug's Life	John Lasseter	1998	95
+14	Up	Pete Docter	2009	101
+
+quest 1 List all directors of Pixar movies (alphabetically), without duplicates 
+SELECT  distinct director FROM movies
+order by director asc;
+
+quest 2 List the last four Pixar movies released (ordered from most recent to least)
+SELECT  title FROM movies
+order by year desc
+limit 4;
+
+quest 3 List the first five Pixar movies sorted alphabetically 
+SELECT  title FROM movies
+order by title asc
+limit 5;
+
+quest 4 List the next five Pixar movies sorted alphabetically
+SELECT  title FROM movies
+order by title asc
+limit 5 offset 5;
