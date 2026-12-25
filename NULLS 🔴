@@ -1,0 +1,65 @@
+It's always good to reduce the possibility of NULL values in databases because they require special attention when constructing queries, constraints (certain functions behave differently with null values) and when processing the results.
+An alternative to NULL values in your database is to have data-type appropriate default values, like 0 for numerical data, empty strings for text data, etc
+
+SYNTAX
+
+SELECT column, another_column, …
+FROM mytable
+WHERE column IS/IS NOT NULL
+AND/OR another_condition
+AND/OR …;
+
+Table A: buildings (Read-only)
+building_name	capacity
+1e	24
+1w	32
+2e	16
+2w	20
+
+Table b Table: employees (Read-only)
+role	name	building	years_employed
+Engineer	Becky A.	1e	4
+Engineer	Dan B.	1e	2
+Engineer	Sharon F.	1e	6
+Engineer	Dan M.	1e	4
+Engineer	Malcom S.	1e	1
+Artist	Tylar S.	2w	2
+Artist	Sherman D.	2w	8
+Artist	Jakob J.	2w	6
+Artist	Lillia A.	2w	7
+Artist	Brandon J.	2w	7
+Manager	Scott K.	1e	9
+Manager	Shirlee M.	1e	3
+Manager	Daria O.	2w	6
+Engineer	Yancy I.		0
+Artist	Oliver P.		0
+
+Query results
+role	name	building	years_employed
+Engineer	Becky A.	1e	4
+Engineer	Dan B.	1e	2
+Engineer	Sharon F.	1e	6
+Engineer	Dan M.	1e	4
+Engineer	Malcom S.	1e	1
+Artist	Tylar S.	2w	2
+Artist	Sherman D.	2w	8
+Artist	Jakob J.	2w	6
+Artist	Lillia A.	2w	7
+Artist	Brandon J.	2w	7
+Manager	Scott K.	1e	9
+Manager	Shirlee M.	1e	3
+Manager	Daria O.	2w	6
+Engineer	Yancy I.		0
+Artist	Oliver P.		0
+
+
+QUEST 1 Find the name and role of all employees who have not been assigned to a building
+SELECT name, role FROM employees
+where building is null;
+
+ doubt QUEST 2 Find the names of the buildings that hold no employees
+SELECT DISTINCT building_name
+FROM buildings 
+  LEFT JOIN employees
+    ON building_name = building
+WHERE role IS NULL;
